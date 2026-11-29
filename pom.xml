@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SecureLAN Transfer - Enterprise LAN File & Instant Alert System
+  Copyright (c) 2026 Arrar Mohammed Dia Elhak (dia.elhak@engineer.com). All Rights Reserved.
+  Proprietary / Source-Available Commercial License - see LICENSE.md
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.modiaelhak</groupId>
+  <artifactId>secure-lan-transfer</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>SecureLAN Transfer</name>
+  <description>Enterprise LAN File &amp; Instant Alert System - encrypted, offline-first, zero cloud</description>
+  <url>https://github.com/mo-dia-elhak/secure-lan-transfer</url>
+
+  <organization>
+    <name>Arrar Mohammed Dia Elhak</name>
+  </organization>
+  <developers>
+    <developer>
+      <name>Arrar Mohammed Dia Elhak</name>
+      <email>dia.elhak@engineer.com</email>
+    </developer>
+  </developers>
+  <licenses>
+    <license>
+      <name>Proprietary / Source-Available Commercial License</name>
+      <url>https://github.com/mo-dia-elhak/secure-lan-transfer/blob/main/LICENSE.md</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <main.class>com.modiaelhak.securelan.Main</main.class>
+  </properties>
+
+  <build>
+    <finalName>secure-lan-transfer</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <release>17</release>
+          <compilerArgs>
+            <arg>-Xlint:all</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.1</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>${main.class}</mainClass>
+                  <manifestEntries>
+                    <Implementation-Title>SecureLAN Transfer</Implementation-Title>
+                    <Implementation-Version>${project.version}</Implementation-Version>
+                    <Implementation-Vendor>Arrar Mohammed Dia Elhak</Implementation-Vendor>
+                  </manifestEntries>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

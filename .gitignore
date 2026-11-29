@@ -1,0 +1,25 @@
+# Build output
+target/
+*.class
+
+# Runtime data
+*.log
+received/
+license.key
+issued-licenses.csv
+
+# NEVER commit signing keys
+license-private.key
+*private.key
+ADMIN-*
+
+# Local overrides / secrets
+config.local.properties
+.env
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
